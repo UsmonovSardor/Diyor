@@ -1,1 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Financial Match – Employee Retention Credit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark:  #093032;
+      --green-mid:   #155a50;
+      --green-logo:  #1b8a76;
+      --green-light: #2aad90;
+      --orange:      #f5a623;
+      --orange-dark: #e8941a;
+      --white:       #ffffff;
+      --gray-bg:     #f4f7f6;
+      --gray-text:   #555555;
+      --gray-lt:     #cccccc;
+      --black:       #111111;
+      --font-head:   'Montserrat', sans-serif;
+      --font-body:   'Open Sans', sans-serif;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--green-dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ===================== HEADER ===================== */
+    header {
+      background: var(--white);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e0ece9;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(9,48,50,.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 32px;
+    }
+
+    .logo-icon span {
+      display: block;
+      width: 5px;
+      border-radius: 2px 2px 0 0;
+      background: var(--green-logo);
+    }
+    .logo-icon span:nth-child(1) { height: 14px; }
+    .logo-icon span:nth-child(2) { height: 22px; }
+    .logo-icon span:nth-child(3) { height: 18px; }
+    .logo-icon span:nth-child(4) { height: 28px; }
+    .logo-icon span:nth-child(5) { height: 32px; }
+
+    .logo-text {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--green-dark);
+      letter-spacing: -.3px;
+    }
+    .logo-text span { color: var(--green-logo); }
+
+    nav a {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+      text-decoration: none;
+      margin-left: 28px;
+      letter-spacing: .3px;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--green-logo); }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      background: linear-gradient(135deg, #f0f9f7 0%, #e8f5f2 50%, #d6efea 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 0 5%;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23093032' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      max-width: 520px;
+      padding: 50px 0;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--green-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      color: var(--green-logo);
+      font-style: normal;
+    }
+
+    .hero-body {
+      font-size: 14.5px;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #0d4445; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--orange);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 14px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-secondary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: relative;
+      flex-shrink: 0;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Illustrated woman silhouette */
+    .hero-person {
+      width: 220px;
+      height: 310px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Bar chart in hero */
+    .hero-chart {
+      position: absolute;
+      right: 10px;
+      top: 50px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .hero-chart-bar {
+      width: 22px;
+      border-radius: 3px 3px 0 0;
+      opacity: .85;
+    }
+
+    .hb1 { height: 60px;  background: var(--green-light); }
+    .hb2 { height: 90px;  background: var(--green-logo); }
+    .hb3 { height: 75px;  background: var(--green-mid); }
+    .hb4 { height: 110px; background: var(--green-logo); }
+    .hb5 { height: 140px; background: var(--green-dark); }
+
+    /* ===================== TRUST BAR ===================== */
+    .trust-bar {
+      background: var(--white);
+      padding: 22px 5%;
+      border-bottom: 1px solid #e8efed;
+      overflow: hidden;
+    }
+
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .trust-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 15px;
+      color: #888;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .trust-logo.benzinga { color: #ff9900; font-style: italic; }
+    .trust-logo.nyw      { color: #333; }
+    .trust-logo.yahoo    {
+      color: #7b0099;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trust-logo.bloomberg { color: #000; }
+    .trust-logo.business  { color: #c00; }
+
+    .trust-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--gray-lt);
+    }
+
+    /* ===================== SECTION BASE ===================== */
+    section {
+      padding: 70px 5%;
+    }
+
+    .section-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green-logo);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    h2.section-title {
+      font-family: var(--font-head);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      color: var(--green-dark);
+      text-align: center;
+      margin-bottom: 48px;
+      line-height: 1.2;
+    }
+
+    /* ===================== HOW IT WORKS ===================== */
+    .how-it-works {
+      background: var(--gray-bg);
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(16.66% + 36px);
+      right: calc(16.66% + 36px);
+      height: 3px;
+      background: linear-gradient(to right, var(--orange), var(--green-logo));
+      z-index: 0;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(245,166,35,.35);
+    }
+
+    .step:nth-child(2) .step-num { background: var(--green-logo); box-shadow: 0 4px 16px rgba(27,138,118,.3); }
+    .step:nth-child(3) .step-num { background: var(--green-dark); box-shadow: 0 4px 16px rgba(9,48,50,.3); }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 4px;
+    }
+
+    .step h3 {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+
+    /* ===================== EX. COMPANY ===================== */
+    .ex-company {
+      background: var(--white);
+    }
+
+    .ex-company-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .ex-illustration {
+      flex-shrink: 0;
+      width: 260px;
+    }
+
+    /* SVG illustration placeholder */
+    .ex-illustration svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .ex-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ex-stat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-head);
+    }
+
+    .stat-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-gray   { background: #bbb; }
+    .dot-green  { background: var(--green-logo); }
+    .dot-blue   { background: #3a9bd5; }
+    .dot-orange { background: var(--orange); }
+
+    .stat-label {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--gray-text);
+      min-width: 130px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .stat-value.highlight {
+      color: var(--green-logo);
+      font-size: 22px;
+    }
+
+    /* ===================== TESTIMONIALS ===================== */
+    .testimonials {
+      background: var(--gray-bg);
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .star { color: var(--orange); font-size: 22px; }
+
+    .testimonial-text {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      text-align: center;
+      font-size: 15.5px;
+      color: #444;
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      text-align: center;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 40px;
+    }
+
+    /* Video block */
+    .video-block {
+      max-width: 640px;
+      margin: 0 auto 36px;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--green-dark);
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 40px rgba(9,48,50,.25);
+    }
+
+    .video-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0d3d3f 0%, #1a6a5e 50%, #0d3d3f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-person {
+      width: 180px;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+      opacity: .75;
+    }
+
+    .play-btn {
+      position: relative;
+      z-index: 2;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 10px rgba(245,166,35,.25);
+      transition: transform .2s;
+    }
+
+    .play-btn:hover { transform: scale(1.08); }
+
+    .play-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+      margin-left: 4px;
+    }
+
+    .cta-center {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .btn-big {
+      background: var(--green-dark);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 18px 48px;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 6px 24px rgba(9,48,50,.3);
+    }
+    .btn-big:hover { background: #0d4a4d; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(9,48,50,.4); }
+
+    /* Second testimonial */
+    .testimonial2 {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonial2 p {
+      font-size: 14.5px;
+      color: #555;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .testimonial2 .author {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      font-style: normal;
+    }
+
+    /* ===================== MEDIA ===================== */
+    .media-bar {
+      background: var(--white);
+      padding: 32px 5%;
+      text-align: center;
+      border-top: 1px solid #e8efed;
+    }
+
+    .media-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .media-logo {
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 16px;
+      color: #777;
+      letter-spacing: -.5px;
+    }
+
+    .media-logo.disrupt    { color: #e94e4e; font-size: 18px; }
+    .media-logo.latimes    { font-style: italic; color: #333; font-size: 13px; font-weight: 600; }
+    .media-logo.ceo        { border: 2px solid #333; color: #333; padding: 2px 6px; border-radius: 2px; }
+    .media-logo.entrepreneur { color: #1a9e5c; }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,.85);
+      padding: 48px 5% 32px;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 28px;
+    }
+
+    .footer-agent h3 {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .footer-agent p {
+      font-size: 14px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+    }
+
+    .footer-agent a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-cta-block {
+      text-align: right;
+    }
+
+    .footer-cta-block p {
+      font-size: 13px;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 12px;
+    }
+
+    .footer-phone {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,.8); }
+
+    /* ===================== NOTIFICATION BAR ===================== */
+    .top-bar {
+      background: var(--green-logo);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 20px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+
+    /* ===================== INFO SECTION ===================== */
+    .info-section {
+      background: var(--white);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .info-section p {
+      font-size: 14.5px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* ===================== ANIMATIONS ===================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      animation: fadeInUp .7s ease both;
+    }
+
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .35s; }
+    .delay-4 { animation-delay: .5s; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; padding-top: 40px; padding-bottom: 20px; }
+      .hero-visual { width: 100%; height: 200px; }
+      .hero-content { max-width: 100%; }
+      .ex-company-inner { flex-direction: column; gap: 32px; }
+      .footer-top { flex-direction: column; }
+      .footer-cta-block { text-align: left; }
+      nav { display: none; }
+      .steps { flex-direction: column; gap: 24px; }
+      .steps::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top notification bar -->
+  <div class="top-bar">
+    🕐 Limited Time Program — Apply Before It Ends
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="logo-text">FINANCIAL<br><span>MATCH</span></div>
+    </a>
+    <nav>
+      <a href="#how">How It Works</a>
+      <a href="#company">Calculator</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="tel:8558558385" class="btn-primary" style="margin-left:28px; padding:10px 20px; font-size:12px;">855-855-8385</a>
+    </nav>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" style="padding-top:0;padding-bottom:0;">
+    <div class="hero-content">
+      <div class="hero-label fade-up">Free Eligibility Check</div>
+      <h1 class="fade-up delay-1">
+        Apply for the Employee<br>
+        Retention Credit to receive<br>
+        <em>up to $31,000 per employee!</em>
+      </h1>
+      <p class="hero-body fade-up delay-2">
+        Thanks for taking our free quiz — it looks like you can qualify for a significant
+        ERC refund. The next step is to call and confirm the exact amount; you can get it
+        100% free and it takes less than 10 minutes. This program is available for a limited
+        time and is one of the last remaining stimulus offers under the CARES Act. Your
+        business may qualify for as much as $31,000 per employee — so act fast and apply
+        now before this program ends.
+      </p>
+      <div class="hero-cta fade-up delay-3">
+        <a href="tel:8558558385" class="btn-primary">CALL NOW</a>
+        <a href="tel:8558558385" class="btn-secondary">📞 It goes to 855-855-8385</a>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-up delay-4">
+      <!-- Bar chart decoration -->
+      <div class="hero-chart">
+        <div class="hero-chart-bar hb1"></div>
+        <div class="hero-chart-bar hb2"></div>
+        <div class="hero-chart-bar hb3"></div>
+        <div class="hero-chart-bar hb4"></div>
+        <div class="hero-chart-bar hb5"></div>
+      </div>
+      <!-- Person illustration -->
+      <svg class="hero-person" viewBox="0 0 220 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="110" cy="302" rx="80" ry="8" fill="rgba(9,48,50,.12)"/>
+        <!-- Body / Suit -->
+        <rect x="55" y="140" width="110" height="170" rx="8" fill="#1b6b5c"/>
+        <!-- Lapels -->
+        <polygon points="110,145 75,160 80,250 110,220" fill="#155a50"/>
+        <polygon points="110,145 145,160 140,250 110,220" fill="#155a50"/>
+        <!-- Shirt & tie -->
+        <rect x="95" y="148" width="30" height="80" fill="#f4f7f6" rx="3"/>
+        <polygon points="110,155 105,200 110,210 115,200" fill="#f5a623"/>
+        <!-- Head -->
+        <ellipse cx="110" cy="110" rx="44" ry="50" fill="#c97b4b"/>
+        <!-- Hair -->
+        <ellipse cx="110" cy="74" rx="44" ry="22" fill="#3a2010"/>
+        <ellipse cx="110" cy="80" rx="40" ry="16" fill="#4a2d14"/>
+        <!-- Face details -->
+        <ellipse cx="97" cy="112" rx="5" ry="6" fill="white" opacity=".9"/>
+        <ellipse cx="123" cy="112" rx="5" ry="6" fill="white" opacity=".9"/>
+        <ellipse cx="97" cy="113" rx="3" ry="3.5" fill="#3a2010"/>
+        <ellipse cx="123" cy="113" rx="3" ry="3.5" fill="#3a2010"/>
+        <!-- Smile -->
+        <path d="M100 128 Q110 136 120 128" stroke="#7a4a25" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Neck -->
+        <rect x="98" y="150" width="24" height="18" rx="4" fill="#c07040"/>
+        <!-- Arms -->
+        <rect x="20" y="145" width="38" height="22" rx="10" fill="#1b6b5c"/>
+        <rect x="162" y="145" width="38" height="22" rx="10" fill="#1b6b5c"/>
+        <!-- Hands -->
+        <ellipse cx="35" cy="166" rx="14" ry="10" fill="#c97b4b"/>
+        <ellipse cx="185" cy="166" rx="14" ry="10" fill="#c97b4b"/>
+        <!-- Badge/chart on hand -->
+        <rect x="170" y="152" width="28" height="20" rx="3" fill="white" opacity=".9"/>
+        <rect x="173" y="162" width="4" height="7" fill="#f5a623"/>
+        <rect x="179" y="158" width="4" height="11" fill="#1b8a76"/>
+        <rect x="185" y="155" width="4" height="14" fill="#093032"/>
+        <!-- Pants -->
+        <rect x="55" y="260" width="48" height="50" rx="4" fill="#0d4a40"/>
+        <rect x="117" y="260" width="48" height="50" rx="4" fill="#0d4a40"/>
+        <!-- Shoes -->
+        <rect x="50" y="298" width="58" height="14" rx="6" fill="#111"/>
+        <rect x="112" y="298" width="58" height="14" rx="6" fill="#111"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========== TRUST BAR ========== -->
+  <div class="trust-bar">
+    <div class="trust-logos">
+      <span class="trust-logo benzinga">BENZINGA</span>
+      <div class="trust-divider"></div>
+      <span class="trust-logo nyw">New York Weekly</span>
+      <div class="trust-divider"></div>
+      <span class="trust-logo yahoo">yahoo! <em style="color:#6001d2;font-style:normal;font-size:11px;font-weight:700;">finance</em></span>
+      <div class="trust-divider"></div>
+      <span class="trust-logo bloomberg">Bloomberg</span>
+      <div class="trust-divider"></div>
+      <span class="trust-logo business">BUSINESS<br style="display:none"> INSIDER</span>
+    </div>
+  </div>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works" id="how">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <svg class="step-icon" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="#fff3e0"/>
+          <path d="M20 8l8 4v8l-8 4-8-4v-8z" fill="#f5a623" opacity=".3"/>
+          <path d="M12 20l8 4 8-4" stroke="#f5a623" stroke-width="2"/>
+          <circle cx="20" cy="20" r="6" stroke="#f5a623" stroke-width="2"/>
+          <path d="M20 14v6l4 4" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Determine Eligibility</h3>
+        <p>We review your payroll and determine exactly how much ERC credit your business qualifies for.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <svg class="step-icon" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="#e8f5f2"/>
+          <rect x="10" y="8" width="20" height="24" rx="3" fill="none" stroke="#1b8a76" stroke-width="2"/>
+          <line x1="14" y1="14" x2="26" y2="14" stroke="#1b8a76" stroke-width="1.5"/>
+          <line x1="14" y1="19" x2="26" y2="19" stroke="#1b8a76" stroke-width="1.5"/>
+          <line x1="14" y1="24" x2="20" y2="24" stroke="#1b8a76" stroke-width="1.5"/>
+          <circle cx="28" cy="29" r="6" fill="#1b8a76"/>
+          <path d="M25.5 29l2 2 3.5-3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Generate Application</h3>
+        <p>Our specialists prepare and file your amended payroll tax returns with the IRS on your behalf.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <svg class="step-icon" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="#e0f0ee"/>
+          <circle cx="20" cy="20" r="11" fill="none" stroke="#093032" stroke-width="2"/>
+          <path d="M16 20l3 3 6-6" stroke="#093032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 9v3M20 28v3M9 20h3M28 20h3" stroke="#093032" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Receive ERC Credit</h3>
+        <p>The IRS mails a check directly to your business. No repayment required — it's your money!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EX. COMPANY ========== -->
+  <section class="ex-company" id="company">
+    <div class="section-label">Example Calculation</div>
+    <h2 class="section-title">Ex. Company</h2>
+    <div class="ex-company-inner">
+      <!-- Illustration -->
+      <div class="ex-illustration">
+        <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background circle -->
+          <circle cx="130" cy="110" r="100" fill="#e8f5f2" opacity=".6"/>
+          <!-- People group -->
+          <!-- Person 1 -->
+          <circle cx="80" cy="80" r="22" fill="#c97b4b"/>
+          <rect x="58" y="98" width="44" height="60" rx="8" fill="#1b8a76"/>
+          <ellipse cx="80" cy="158" rx="22" ry="8" fill="#155a50"/>
+          <!-- Person 2 (center, taller) -->
+          <circle cx="130" cy="70" r="26" fill="#e8a870"/>
+          <rect x="104" y="90" width="52" height="80" rx="8" fill="#093032"/>
+          <ellipse cx="130" cy="170" rx="26" ry="9" fill="#0d3d3f"/>
+          <!-- Person 3 -->
+          <circle cx="180" cy="82" r="22" fill="#b06030"/>
+          <rect x="158" y="100" width="44" height="58" rx="8" fill="#f5a623"/>
+          <ellipse cx="180" cy="158" rx="22" ry="8" fill="#e8941a"/>
+          <!-- Money symbol -->
+          <circle cx="210" cy="40" r="22" fill="#f5a623" opacity=".9"/>
+          <text x="210" y="47" text-anchor="middle" fill="white" font-size="22" font-weight="900" font-family="Montserrat,sans-serif">$</text>
+          <!-- Arrows -->
+          <path d="M185 55 Q198 45 200 40" stroke="#f5a623" stroke-width="2" stroke-dasharray="4 2" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Stats -->
+      <div class="ex-stats">
+        <div class="ex-stat">
+          <div class="stat-dot dot-gray"></div>
+          <span class="stat-label">Salary</span>
+          <span class="stat-value">$50k</span>
+        </div>
+        <div class="ex-stat">
+          <div class="stat-dot dot-green"></div>
+          <span class="stat-label">Employees</span>
+          <span class="stat-value">20</span>
+        </div>
+        <div class="ex-stat">
+          <div class="stat-dot dot-blue"></div>
+          <span class="stat-label">PPP</span>
+          <span class="stat-value">$208k</span>
+        </div>
+        <div class="ex-stat">
+          <div class="stat-dot dot-orange"></div>
+          <span class="stat-label">ERC Credit</span>
+          <span class="stat-value highlight">up to $520k</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-label">Real Reviews</div>
+    <h2 class="section-title">What Our Clients Say About Us</h2>
+
+    <div class="stars">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      <span class="star">★</span><span class="star">★</span>
+    </div>
+
+    <p class="testimonial-text">
+      "ERC seemed too complicated. I didn't think I'd qualify since I took PPP. But Financial Match
+      really came through for us. They got us over $200,000 in less than 60 days. I used the money
+      to upgrade our facility and now I think we will make it through these next few turbulent years."
+    </p>
+    <div class="testimonial-author">— Robert S., CarStar Collisions LLC</div>
+
+    <p style="text-align:center;font-size:14px;color:#555;margin-bottom:24px;">
+      Apply today with Financial Match and maximize your ERC Credit.<br>
+      If you have any questions, call <a href="tel:6095232190" style="color:var(--green-logo);font-weight:600;">609-523-2190</a> to speak with our ERS team instantly.
+    </p>
+
+    <!-- Video block -->
+    <div class="video-block">
+      <div class="video-bg">
+        <!-- Man illustration in video -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+          <rect width="640" height="360" fill="#0d3d3f"/>
+          <!-- Silhouette of man sitting -->
+          <ellipse cx="320" cy="340" rx="200" ry="30" fill="#093032"/>
+          <circle cx="320" cy="130" r="55" fill="#1a5a50"/>
+          <rect x="240" y="180" width="160" height="180" rx="12" fill="#155050"/>
+          <!-- Facial features (simple) -->
+          <ellipse cx="305" cy="128" rx="7" ry="8" fill="#d4a070" opacity=".8"/>
+          <ellipse cx="335" cy="128" rx="7" ry="8" fill="#d4a070" opacity=".8"/>
+          <rect x="295" y="145" width="50" height="8" rx="4" fill="#c07040" opacity=".6"/>
+          <!-- Couch/chair indication -->
+          <rect x="180" y="240" width="280" height="20" rx="8" fill="#0d2a2a"/>
+          <rect x="165" y="200" width="30" height="80" rx="8" fill="#0d2a2a"/>
+          <rect x="445" y="200" width="30" height="80" rx="8" fill="#0d2a2a"/>
+        </svg>
+      </div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+    <div class="cta-center">
+      <a href="tel:8558558385" class="btn-big">GET STARTED NOW</a>
+    </div>
+
+    <!-- Second testimonial -->
+    <div class="testimonial2">
+      <div class="stars" style="margin-bottom:14px;">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p>
+        "I was skeptical but I liked that they never asked for any upfront fee. They worked diligently
+        and fast. I felt like I had a true partner the entire time. Words can't describe how grateful
+        I was when I received a $182,000 ERC check less than 3 months later. Thank you to everyone
+        at Financial Match!"
+      </p>
+      <div class="author">— Terry O'Brady, Backyard Games and Teambuilding Inc.</div>
+    </div>
+  </section>
+
+  <!-- ========== MEDIA BAR ========== -->
+  <div class="media-bar">
+    <div class="media-logos">
+      <span class="media-logo disrupt">DISRUPT</span>
+      <span class="media-logo latimes">The Los Angeles Tribune</span>
+      <span class="media-logo ceo">CEO</span>
+      <span class="media-logo entrepreneur">ENTREPRENEUR</span>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-agent">
+          <h3>Peter</h3>
+          <p>
+            <a href="tel:6095232190">609-523-2190</a><br>
+            <a href="mailto:peter@financialmatch.com" style="font-size:13px;">peter@financialmatch.com</a>
+          </p>
+          <p style="margin-top:10px;font-size:13px;">
+            Recommend Financial Match — Apply for your ERC credit today!
+          </p>
+        </div>
+        <div class="footer-cta-block">
+          <p>Ready to claim your credit?</p>
+          <a href="tel:8558558385" class="footer-phone">855-855-8385</a>
+          <a href="tel:8558558385" class="btn-secondary" style="font-size:13px;padding:12px 24px;">Schedule a Call</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 Financial Match. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Unsubscribe</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
